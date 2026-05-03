@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		1449292C91FC61F6626D2828 /* Pocketwise.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pocketwise.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1449292C91FC61F6626D2828 /* NotesAppAi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NotesAppAi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -59,7 +59,7 @@
 		1A060C858839A35CC58C33AD /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				1449292C91FC61F6626D2828 /* Pocketwise.app */,
+				1449292C91FC61F6626D2828 /* NotesAppAi.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -87,7 +87,7 @@
 			packageProductDependencies = (
 			);
 			productName = iosApp;
-			productReference = 1449292C91FC61F6626D2828 /* Pocketwise.app */;
+			productReference = 1449292C91FC61F6626D2828 /* NotesAppAi.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */

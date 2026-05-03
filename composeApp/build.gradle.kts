@@ -69,11 +69,11 @@ kotlin {
 }
 
 android {
-    namespace = "com.rapi.pocketwise"
+    namespace = "com.rapi.notesappai"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.rapi.pocketwise"
+        applicationId = "com.rapi.notesappai"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
