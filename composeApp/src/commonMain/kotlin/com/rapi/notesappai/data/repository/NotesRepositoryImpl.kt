@@ -16,6 +16,10 @@ class NotesRepositoryImpl(
         noteDao.insertNote(note)
     }
 
+    override suspend fun updateNote(note: Note) {
+        noteDao.insertNote(note)
+    }
+
     override suspend fun deleteNote(note: Note) {
         noteDao.deleteNote(note)
     }

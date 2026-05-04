@@ -61,7 +61,7 @@ fun NotesScreen(
     ) { paddingValues ->
         when (uiState.currentScreen) {
             Screen.NOTES -> NotesContent(paddingValues, uiState, viewModel)
-            Screen.FAVORITES -> FavoritesContent(paddingValues, uiState)
+            Screen.FAVORITES -> FavoritesContent(paddingValues, uiState, viewModel)
             Screen.PROFILE -> ProfileContent(paddingValues, uiState, viewModel)
         }
     }
@@ -200,15 +200,32 @@ fun NotesContent(
 @Composable
 fun FavoritesContent(
     paddingValues: PaddingValues,
-    uiState: NotesUiState
+    uiState: NotesUiState,
+    viewModel: NotesViewModel
 ) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(paddingValues),
-        contentAlignment = Alignment.Center
-    ) {
-        Text("Halaman Favorit sedang dikembangkan ❤️")
+    val favoriteNotes = uiState.notes.filter { it.isFavorite }
+
+    if (favoriteNotes.isEmpty()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues),
+            contentAlignment = Alignment.Center
+        ) {
+            Text("Belum ada catatan favorit ❤️")
+        }
+    } else {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(favoriteNotes) { note ->
+                NoteItem(note, viewModel)
+            }
+        }
     }
 }
 
@@ -364,14 +381,6 @@ fun NoteItem(
                     modifier = Modifier.weight(1f)
                 )
 
-                TextButton(
-                    onClick = {
-                        viewModel.summarizeNote(note)
-                    }
-                ) {
-                    Text("Ringkas ✨")
-                }
-
                 IconButton(
                     onClick = {
                         viewModel.deleteNote(note)
@@ -390,10 +399,38 @@ fun NoteItem(
                 style = MaterialTheme.typography.bodyMedium
             )
 
-            Text(
-                text = formatTimestamp(note.date),
-                style = MaterialTheme.typography.labelSmall
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = formatTimestamp(note.date),
+                    style = MaterialTheme.typography.labelSmall
+                )
+
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(
+                        onClick = {
+                            viewModel.toggleFavorite(note)
+                        }
+                    ) {
+                        Icon(
+                            imageVector = if (note.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                            contentDescription = "Favorit",
+                            tint = if (note.isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+                        )
+                    }
+
+                    TextButton(
+                        onClick = {
+                            viewModel.summarizeNote(note)
+                        }
+                    ) {
+                        Text("Ringkas ✨")
+                    }
+                }
+            }
         }
     }
 }

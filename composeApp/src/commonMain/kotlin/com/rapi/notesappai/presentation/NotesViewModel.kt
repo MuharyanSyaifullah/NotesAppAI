@@ -90,6 +90,12 @@ class NotesViewModel(
         }
     }
 
+    fun toggleFavorite(note: Note) {
+        viewModelScope.launch {
+            repository.updateNote(note.copy(isFavorite = !note.isFavorite))
+        }
+    }
+
     fun summarizeNote(note: Note) {
         viewModelScope.launch {
             _uiState.update { state ->
