@@ -260,7 +260,7 @@ fun ProfileContent(
                     HorizontalDivider()
 
                     Text(
-                        text = "NotesAppAi Developer",
+                        text = "Pengembangan Aplikasi Mobile",
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
